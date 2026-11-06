@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from datetime import timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup, NavigableString
@@ -81,7 +82,7 @@ def front_matter(post: Post, subtitle: str) -> str:
 
 # Alphanumeric so Markdown escaping cannot alter it; END stops CODEBLOCK1 matching CODEBLOCK10.
 CODE_TOKEN = "CODEBLOCK{}END"
-UNCONVERTED = ["iframe", "video", "audio", "embed", "object", "table"]
+UNCONVERTED = ["video", "audio", "embed", "object", "table"]
 
 
 @dataclass
@@ -122,6 +123,19 @@ def to_markdown(body_html: str, subtitle: bool = False) -> Converted:
             p.append(em)
             wrapper.append(p)
         fig.replace_with(wrapper)
+
+    # Embeds (YouTube etc.) arrive as Medium/Embedly iframes; replace each with a plain link to the real URL.
+    for iframe in soup.find_all("iframe"):
+        src = iframe.get("src", "")
+        target = parse_qs(urlparse(src).query).get("url", [src])[0]
+        if not target:
+            iframe.decompose()
+            continue
+        p = soup.new_tag("p")
+        a = soup.new_tag("a", href=target)
+        a.string = target
+        p.append(a)
+        iframe.replace_with(p)
 
     blocks = []
     for pre in soup.find_all("pre"):

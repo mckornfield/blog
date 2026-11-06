@@ -119,3 +119,13 @@ def test_pull_dry_run_writes_nothing(tmp_path):
     report = pull(FEED, repo, fetch=fetch_ok, dry_run=True)
     assert report.written == ["2026-10-28-the-basement"]
     assert not (repo / "src/posts/2026-10-28-the-basement.md").exists()
+
+
+def test_embed_iframe_becomes_plain_link():
+    html = ('<p>Before</p><iframe src="https://cdn.embedly.com/widgets/media.html?src=x'
+            '&amp;url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dabc&amp;schema=youtube" width="854">'
+            '<a href="https://medium.com/media/0f/href">https://medium.com/media/0f/href</a></iframe><p>After</p>')
+    conv = to_markdown(html)
+    assert "https://www.youtube.com/watch?v=abc" in conv.markdown
+    assert "medium.com/media" not in conv.markdown
+    assert conv.warnings == []
