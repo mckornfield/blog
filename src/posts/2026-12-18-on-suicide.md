@@ -21,7 +21,7 @@ Anyway, I’m not sure what was going on in my head at that time… it’s weird
 
 So I don’t know if the feelings I have today are those same thoughts or if they’re from their own space. Either way I still have some specter of them, but I don’t go around making grand pronouncements of offing myself.
 
-For what it’s worth, I don’t think the therapy “changed me”; I just realized I’d need to stop communicating these negative feelings if I didn’t want to end up in more therapy. And so that’s what I did and for the most part do: I have these feelings and sometimes I’ll share them with therapists, but I don’t think there’s a pill or potion that cures me of this. As it happens, I’m taking fluoxetine (prozac) but I still have the feelings, though they seem a bit more muted. So while I can only guess *why* I had these feelings as a kid, I think I sort of know what I have them as an adult. (Also highly recommend a therapist of the same gender, at least for me it’s much easier to open up.)
+For what it’s worth, I don’t think the therapy “changed me”; I just realized I’d need to stop communicating these negative feelings if I didn’t want to end up in more therapy. And so that’s what I did and for the most part do: I have these feelings and sometimes I’ll share them with therapists, but I don’t think there’s a pill or potion that cures me of this. As it happens, I’m taking fluoxetine (prozac) but I still have the feelings, though they seem a bit more muted. So while I can only guess *why* I had these feelings as a kid, I think I sort of know *why* I have them as an adult. (Also highly recommend a therapist of the same gender, at least for me it’s much easier to open up.)
 
 I think suicide and suicidal thoughts are an exercise in expectations vs. reality.
 
